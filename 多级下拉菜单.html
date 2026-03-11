@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>多级下拉菜单</title>
+</head>
+<style type="text/css">
+*{margin: 0; padding: 0;}
+body{ font-size: 12px;  }
+li{ list-style: none;}
+a,a:hover{ text-decoration: none; }
+.clear{*zoom:1}
+.clear:after,.clear:after{display:block;visibility:hidden;clear:both;height:0;content:'\20'}
+.con{width: 1200px; background: #f7f7f7; margin: 0 auto;}
+.yyui_menu1 { height:35px; line-height:35px; font-size:15px;}
+ 
+.yyui_menu1 li { float:left; position:relative;} /*这一级是导航*/
+.yyui_menu1 li a { display:block; line-height:35px; text-decoration:none; padding:0px 20px; color:#333333;   }
+.yyui_menu1 li a:hover {  background:#EFEFEF; }
+.yyui_menu1 li a.more:after{content:" »";}
+ 
+.yyui_menu1 li ul { position:absolute; float:left; width:160px; display:none; background-color:#FFFfff; z-index:9999;box-shadow: 0 2px 15px 0 rgb(0 0 0 / 10%);} /*这是第二级菜单*/
+.yyui_menu1 li ul a { width:120px;text-decoration:none; color:#333333;}
+.yyui_menu1 li ul a:hover { background:#f2f2f2;}
+ 
+.yyui_menu1 li ul ul{ top:0;left:160px;} /*从第三级菜单开始,所有的子级菜单都相对偏移*/
+</style>
+
+<body>
+<div class="con clear">
+<ul class="yyui_menu1">
+  <li><a href="#">首页</a>
+    <ul class="one">
+      <li><a href="#">菜单一</a></li>
+      <li><a href="#">菜单二</a></li>
+      <li><a href="#">菜单三</a></li>
+      <li><a href="#">菜单四</a></li>
+      <li><a href="#" class="more">菜单五</a>
+        <ul class="two">
+          <li><a href="#">菜单一</a></li>
+          <li><a href="#">菜单二</a></li>
+          <li><a href="#">菜单三</a></li>
+          <li><a href="#">菜单四</a></li>
+          <li><a href="#">菜单五</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><a href="#">关于国泰君安</a>
+    <ul class="one">
+      <li><a href="#">菜单一</a></li>
+      <li><a href="#">菜单二</a></li>
+      <li><a href="#" class="more">菜单三</a>
+        <ul class="two">
+          <li><a href="#">菜单一</a></li>
+          <li><a href="#">菜单二</a></li>
+          <li><a href="#">菜单三</a></li>
+          <li><a href="#">菜单四</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><a href="#">新闻中心</a></li>
+  <li><a href="#">金牌研究</a></li>
+  <li><a href="#">线上服务</a>
+    <ul class="one">
+      <li><a href="#">菜单一</a></li>
+      <li><a href="#">菜单二</a></li>
+      <li><a href="#">菜单三</a></li>
+    </ul>
+  </li>
+  <li><a href="#">职业生涯</a>
+    <ul class="one">
+      <li><a href="#">软件下载</a></li>
+      <li><a href="#" class="more">个人账户服务</a>
+        <ul class="two">
+            <li><a href="#">网上营业厅</a></li>
+            <li><a href="#">投资者教育基地</a></li>
+            <li><a href="#">在线客服</a></li>
+            <li><a href="#">帮助中心</a></li>
+            <li><a href="#">金融公开课</a></li>
+            <li><a href="#">量化交易平台</a></li>
+            <li><a href="#">机构客户服务平台</a></li>
+        </ul>
+      </li>
+      <li><a href="#">金融产品服务</a></li>
+      <li><a href="#">机构客户服务平台</a></li>
+      <li><a href="#">新业务指南</a></li>
+      <li><a href="#">PB平台</a></li>
+      <li><a href="#">开放金融云</a></li>
+    </ul>
+  </li>
+  <li><a href="#">企业公民</a></li>
+  <li><a href="#">投资者关系</a></li>
+</ul>
+</div>
+<script src="http://libs.baidu.com/jquery/2.0.0/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        yyui_menu('.yyui_menu1');
+    });
+    function yyui_menu(ulclass){
+      $(ulclass+' li').hover(function(){
+        $(this).children("ul").show(); //mouseover
+      },function(){
+        $(this).children("ul").hide(); //mouseout
+      });
+  }
+</script>
+
+</body>
+</html>
